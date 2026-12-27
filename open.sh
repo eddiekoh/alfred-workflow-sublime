@@ -65,6 +65,11 @@ open_front() {
 	bundle=$(lsappinfo info -only bundleid "$front")
 	name=$(lsappinfo info -only name "$front")
 
+	# Bloom is matched by its bundle id, because the name macOS reports can differ
+	bloom=$(osascript -e 'id of application "Bloom"' 2>/dev/null)
+	id=${bundle#*=}; id=${id//\"/}
+	if [ -n "$bloom" ] && [ "$id" = "$bloom" ]; then name='="Bloom"'; fi
+
 	# An unticked app is ignored: nothing happens
 	case "$bundle$name" in
 	*'"com.apple.finder"'*)
@@ -74,7 +79,8 @@ open_front() {
 		[ "${use_bloom:-1}" = "1" ] || return 0
 		source=Bloom; out=$(bloom_paths) ;;
 	*)
-		echo "The front window is not Finder or Bloom"
+		shown=${name#*=}; shown=${shown//\"/}
+		echo "Front app is ${shown:-unknown} (${id:-no id}), not Finder or Bloom"
 		return ;;
 	esac || { echo "Could not read from $source. Check Privacy & Security > Automation"; return; }
 

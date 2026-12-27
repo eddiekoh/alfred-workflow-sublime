@@ -270,7 +270,7 @@
 		</dict>
 	</array>
 	<key>readme</key>
-	<string>Keywords: sc (clipboard), so (front Finder or Bloom window). Hotkeys can be set on the canvas.</string>
+	<string>Keywords: subc (clipboard), subo (front Finder or Bloom window). Hotkeys can be set on the canvas.</string>
 	<key>uidata</key>
 	<dict>
 		<key>13E937AD-EFB7-4A41-865B-B82814C29E22</key>
@@ -329,7 +329,7 @@
 			<key>config</key>
 			<dict>
 				<key>default</key>
-				<string>sc</string>
+				<string>subc</string>
 				<key>placeholder</key>
 				<string></string>
 				<key>required</key>
@@ -350,7 +350,7 @@
 			<key>config</key>
 			<dict>
 				<key>default</key>
-				<string>so</string>
+				<string>subo</string>
 				<key>placeholder</key>
 				<string></string>
 				<key>required</key>
@@ -428,7 +428,7 @@
 		</dict>
 	</array>
 	<key>version</key>
-	<string>1.0.0</string>
+	<string>1.0.1</string>
 	<key>webaddress</key>
 	<string></string>
 </dict>

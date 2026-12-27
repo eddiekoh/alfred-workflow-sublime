@@ -1,6 +1,6 @@
 # Sublime Text for Alfred
 
-Version 1.0.3
+Version 1.0.4
 
 | Keyword | What it does |
 |---|---|
@@ -17,8 +17,6 @@ Both commands also have a hotkey trigger, left unassigned.
 The first run from Finder or Bloom makes macOS ask to let Alfred control that app. Allow it.
 
 Clipboard text is saved to a file in the workflow cache so Sublime can open it. Copies older than a day are removed on the next `subc`.
-
-The workflow icon is copied from your installed Sublime Text the first time you run `subo` or `subc`.
 
 ## Development
 

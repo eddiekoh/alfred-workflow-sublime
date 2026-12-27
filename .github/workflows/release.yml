@@ -16,7 +16,7 @@ jobs:
 
       - name: Build .alfredworkflow
         run: |
-          zip -r "Sublime-Text-${GITHUB_REF_NAME}.alfredworkflow" info.plist open.sh
+          zip -r "Sublime-Text-${GITHUB_REF_NAME}.alfredworkflow" info.plist open.sh icon.png
 
       - name: Publish release
         uses: softprops/action-gh-release@v2

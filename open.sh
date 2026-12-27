@@ -3,19 +3,7 @@
 export LANG=en_US.UTF-8
 app="${sublime_app:-Sublime Text}"
 
-# The workflow icon is taken from the installed Sublime Text the first time a command opens it
-set_icon() {
-	[ -f icon.png ] && return
-	for base in /Applications "$HOME/Applications"; do
-		contents="$base/$app.app/Contents"
-		[ -d "$contents" ] || continue
-		icns=$(defaults read "$contents/Info" CFBundleIconFile 2>/dev/null) || return
-		sips -s format png -Z 256 "$contents/Resources/${icns%.icns}.icns" --out icon.png >/dev/null 2>&1
-		return
-	done
-}
-
-sublime() { set_icon; open -a "$app" "$@" || echo "Could not open $app"; }
+sublime() { open -a "$app" "$@" || echo "Could not open $app"; }
 
 open_clipboard() {
 	dir="${alfred_workflow_cache:-${TMPDIR:-/tmp}/alfred-sublime}"

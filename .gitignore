@@ -1,0 +1,4 @@
+*.alfredworkflow
+.DS_Store
+prefs.plist
+dist/

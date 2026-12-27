@@ -1,0 +1,25 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build .alfredworkflow
+        run: |
+          zip -r "Sublime-Text-${GITHUB_REF_NAME}.alfredworkflow" info.plist open.sh
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Sublime-Text-*.alfredworkflow
+          generate_release_notes: true

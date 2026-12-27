@@ -1,6 +1,6 @@
 # Sublime Text for Alfred
 
-Version 1.0.1
+Version 1.0.2
 
 | Keyword | What it does |
 |---|---|

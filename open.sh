@@ -61,26 +61,19 @@ OSA
 }
 
 open_front() {
-	front=$(lsappinfo front)
-	bundle=$(lsappinfo info -only bundleid "$front")
-	name=$(lsappinfo info -only name "$front")
-
-	# Bloom is matched by its bundle id, because the name macOS reports can differ
-	bloom=$(osascript -e 'id of application "Bloom"' 2>/dev/null)
-	id=${bundle#*=}; id=${id//\"/}
-	if [ -n "$bloom" ] && [ "$id" = "$bloom" ]; then name='="Bloom"'; fi
+	# Ask AppKit for the front app's bundle id (needs no extra permission)
+	id=$(osascript -l JavaScript -e 'ObjC.import("AppKit"); $.NSWorkspace.sharedWorkspace.frontmostApplication.bundleIdentifier.js')
 
 	# An unticked app is ignored: nothing happens
-	case "$bundle$name" in
-	*'"com.apple.finder"'*)
+	case "$id" in
+	com.apple.finder)
 		[ "${use_finder:-1}" = "1" ] || return 0
 		source=Finder; out=$(finder_paths) ;;
-	*'="Bloom"'*)
+	com.asiafu.Bloom)
 		[ "${use_bloom:-1}" = "1" ] || return 0
 		source=Bloom; out=$(bloom_paths) ;;
 	*)
-		shown=${name#*=}; shown=${shown//\"/}
-		echo "Front app is ${shown:-unknown} (${id:-no id}), not Finder or Bloom"
+		echo "Front app is ${id:-unknown}, not Finder or Bloom"
 		return ;;
 	esac || { echo "Could not read from $source. Check Privacy & Security > Automation"; return; }
 

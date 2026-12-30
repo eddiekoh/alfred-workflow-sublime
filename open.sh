@@ -5,6 +5,18 @@ app="${sublime_app:-Sublime Text}"
 
 sublime() { open -a "$app" "$@" || echo "Could not open $app"; }
 
+# Several items open as tabs in one new window, using Sublime's own command line tool
+sublime_tabs() {
+	for dir in /Applications "$HOME/Applications"; do
+		subl="$dir/$app.app/Contents/SharedSupport/bin/subl"
+		if [ -x "$subl" ]; then
+			"$subl" -n "$@" || echo "Could not open $app"
+			return
+		fi
+	done
+	sublime "$@"
+}
+
 open_clipboard() {
 	dir="${alfred_workflow_cache:-${TMPDIR:-/tmp}/alfred-sublime}"
 	umask 077
@@ -85,7 +97,11 @@ open_front() {
 		echo "Nothing to open from $source"
 		return
 	fi
-	sublime "${paths[@]}"
+	if [ ${#paths[@]} -gt 1 ]; then
+		sublime_tabs "${paths[@]}"
+	else
+		sublime "${paths[@]}"
+	fi
 }
 
 case "$1" in

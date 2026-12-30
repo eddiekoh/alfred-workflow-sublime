@@ -1,11 +1,11 @@
 # Sublime Text for Alfred
 
-Version 1.0.4
+Version 1.0.5
 
 | Keyword | What it does |
 |---|---|
 | `subc` | Opens the clipboard text in Sublime Text |
-| `subo` | Opens the selection from the front Finder or Bloom window. With nothing selected, opens the current folder |
+| `subo` | Opens the selection from the front Finder or Bloom window. With nothing selected, opens the current folder. Several items open as tabs in one new window |
 
 Both commands also have a hotkey trigger, left unassigned.
 
